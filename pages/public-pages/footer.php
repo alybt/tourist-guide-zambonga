@@ -2,7 +2,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4">
-                    <h3 class="mb-3"><i class="fas fa-map-marked-alt" style="color: var(--accent);"></i> LocalLens</h3>
+                    <h3 class="mb-3"><i class="fas fa-map-marked-alt" style="color: var(--accent);"></i> Tourismo Zamboanga</h3>
                     <p style="color: var(--secondary-accent);">Connecting travelers with authentic local experiences worldwide.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -49,7 +49,7 @@
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2025 LocalLens. All rights reserved.</p>
+                <p>&copy; 2025 Tourismo Zamboanga All rights reserved.</p>
             </div>
         </div>
     </footer>
