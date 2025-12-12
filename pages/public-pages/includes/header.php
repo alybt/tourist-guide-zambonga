@@ -10,7 +10,7 @@
                     <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
                     <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
                     <li class="nav-item"><a class="nav-link" href="#become-guide">Become a Guide</a></li>
-                    <li class="nav-item"><a class="nav-link" href="login.html">Sign In</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages\public-pages\login.php">Sign In</a></li>
                     <li class="nav-item"><button class="btn btn-get-started">Get Started</button></li>
                 </ul>
             </div>

@@ -19,18 +19,21 @@ class AuthController {
 
         try {
             $user = $this->authService->loginWithGoogle($credential);
-
+            
+            // Store user temporarily for 2FA
             session_start();
-            $_SESSION['user'] = [
-                'id'         => $user['user_ID'],
-                'name'       => $user['user_name'],
-                'email'      => $user['user_email'],
-                'role'       => $user['role_name'],
-                'picture'    => $user['account_profilepic'],
-                'status'     => $user['account_status']
+            $_SESSION['user_pending'] = [
+                'id' => $user['user_ID'],
+                'name' => $user['user_name'],
+                'email' => $user['user_email'],
+                'picture' => $user['account_profilepic']
             ];
 
-            echo json_encode(['success' => true, 'redirect' => '/dashboard.php']);
+            echo json_encode([
+                'requires_2fa' => true,
+                'email' => $user['user_email']
+            ]);
+
         } catch (\Exception $e) {
             http_response_code(401);
             echo json_encode(['success' => false, 'message' => $e->getMessage()]);

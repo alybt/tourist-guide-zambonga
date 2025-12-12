@@ -12,7 +12,7 @@
 <body>
     <!-- Navbar -->
     <?php 
-        include 'pages/public-pages/header.php';
+        include 'pages/public-pages/includes/header.php';
     ?>
 
     <!-- Hero Section -->
@@ -130,7 +130,7 @@
             </div>
             <div class="row">
                 <?php 
-                    include 'pages/public-pages/tourist-spots-card.php';
+                    include 'pages/public-pages/includes/tourist-spots-card.php';
                 ?>
             </div>
         </div>
@@ -150,7 +150,7 @@
 
     <!-- Footer -->
     <?php 
-        include 'pages/public-pages/footer.php';
+        include 'pages/public-pages/includes/footer.php';
     ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

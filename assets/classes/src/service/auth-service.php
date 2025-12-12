@@ -31,8 +31,27 @@ class AuthService {
 
     private function verifyGoogleToken(string $idToken): object|false {
         $url = "https://oauth2.googleapis.com/tokeninfo?id_token=" . urlencode($idToken);
-        $response = file_get_contents($url);
-        return $response ? json_decode($response) : false;
+        
+        $context = stream_context_create([
+            'http' => [
+                'timeout' => 10,
+                'method' => 'GET'
+            ]
+        ]);
+        
+        $response = @file_get_contents($url, false, $context);
+        
+        if ($response === false) {
+            throw new \Exception('Failed to verify Google token');
+        }
+        
+        $data = json_decode($response);
+        
+        if (!$data || isset($data->error)) {
+            throw new \Exception('Invalid Google token: ' . ($data->error_description ?? 'Unknown error'));
+        }
+        
+        return $data;
     }
     
 }
