@@ -15,28 +15,35 @@ tourist-guide-zambonga/
 │   └── vlucas/phpdotenv/
 ├── assets/
 │   ├── classes/
-│   │   ├── config/database.php
+│   │   ├── config/
+│   │   │   └── database.php
 │   │   ├── public/
 │   │   │   ├── google-callback.php
+│   │   │   ├── verify-2fa.php
 │   │   │   └── send-2fa-code.php
 │   │   ├── src/
-│   │   │   ├── controller/auth-controller.php
-│   │   │   ├── dto/google-login-request.php
-│   │   │   ├── repository/user-login-repository.php
-│   │   │   └── service/auth-service.php
-│   ├── css/public-pages/index.css
+│   │   │   ├── controller/
+│   │   │   │   └── auth-controller.php
+│   │   │   ├── dto/
+│   │   │   │   └── google-login-request.php
+│   │   │   ├── repository/
+│   │   │   │   └── user-login-repository.php
+│   │   │   └── service/
+│   │   │       └── auth-service.php
+│   ├── css/
+│   │   └── public-pages/
+│   │       └── index.css
 │   ├── models/
-│   ├── vendor/
 │   └── composer.json
 ├── pages/
 │   └── public-pages/
-│       └── public-pages/
-│       │   ├── footer.php
-│       │   ├── header.php
-│       │   └── tourist-spots-card.php
-│       └── header.php
+│       ├── footer.php
+│       ├── header.php
+│       ├── login.php
+│       └── tourist-spots-card.php
 ├── sql/
 │   └── 01-creating-tables.sql
+├── STRUCTURE.md
 ├── index.php
 ├── mailtrap.env
 └── paymongo.env
