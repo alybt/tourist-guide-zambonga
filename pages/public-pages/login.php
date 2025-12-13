@@ -164,7 +164,7 @@ $GOOGLE_CLIENT_ID = $_ENV['GOOGLE_CLIENT_ID'] ?? '';
                     if (res.success) {
                         $('#alertMessage').text('Welcome ' + (res.name || '') + '! Redirecting...');
                         $('#successAlert').removeClass('d-none');
-                        setTimeout(() => window.location.href = res.redirect || '../tourist-dashboard.php', 1500);
+                        setTimeout(() => window.location.href = res.redirect || '../tourist/index.php', 1500);
                     } else if (res.requires_2fa) {
                         alert('2FA required – implement modal here');
                     } else {

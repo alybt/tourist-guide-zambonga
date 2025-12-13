@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../../assets/vendor/autoload.php';
+require_once '../../vendor/autoload.php';
 
 
 use App\Repository\CountryRepository;
@@ -81,10 +81,16 @@ $countries = $countryRepo->getAll();
                 dataType: 'json',
                 success: function(res) {
                     if (res.success) {
-                        alert(res.message || 'Success!');
-                        window.location.href = '../../tourist-dashboard.php';
+                        // Show nice Bootstrap alert
+                        $('body').prepend(`
+                            <div class="alert alert-success alert-dismissible fade show position-fixed" style="top:20px; left:50%; transform:translateX(-50%); z-index:9999; width:90%; max-width:500px;">
+                                <strong>Success!</strong> ${res.message}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        `);
+                        setTimeout(() => window.location.href = res.redirect, 2000);
                     } else {
-                        alert(res.message || 'Registration failed');
+                        alert(res.message);
                         btn.prop('disabled', false).html('Create Tourist Account');
                     }
                 },
